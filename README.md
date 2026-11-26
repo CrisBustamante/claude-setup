@@ -23,6 +23,10 @@ block a session from starting. Re-run it any time to pick up manifest changes.
 | trailofbits/skills | 6 plugins | insecure-defaults, differential-review, sharp-edges, variant-analysis, audit-context-building, supply-chain-risk-auditor. |
 | DietrichGebert/ponytail | plugin | "Simplest solution" mode. Local Node hooks (SessionStart, SubagentStart, UserPromptSubmit); writes a local CSV ledger, webhook off by default. |
 | heydamir/unslop | plugin | Turns AI-looking UI into a designed one. Pure skill. |
+| multica-ai/andrej-karpathy-skills | plugin | Karpathy-style coding guidelines. |
+| GoogleChrome/modern-web-guidance | plugin | Up-to-date web platform guidance from the Chrome team. Anonymous telemetry **disabled** via `env DISABLE_TELEMETRY=1` (note: this variable is generic and may also be honored by other tools). |
+| murphyaidanbusiness-ux/condom | copied, pinned, **manual-only** | Pre-launch security/legal audit. Its checks `curl` the user's own live site, so it is set `disable-model-invocation`: run it deliberately with `/condom`. |
+| ciembor/agent-rules-books | 3 skills copied, pinned | clean-code, refactoring, a-philosophy-of-software-design. |
 | yamadashy/repomix | plugin + npm CLI | Repo packing. |
 | hardikpandya/stop-slop | copied, pinned | Prose cleanup. |
 | vercel-labs/agent-skills | copied, pinned | React / web design / writing guideline skills (Vercel deploy skills left out). |

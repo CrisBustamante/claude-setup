@@ -46,6 +46,26 @@ while read -r kind a b rest; do
       [ -f "$HERE/skills/$a/SKILL.md" ] || { fail "local skill $a not found"; continue; }
       mkdir -p "$SKILLS_DIR" && rm -rf "$SKILLS_DIR/$a" && cp -a "$HERE/skills/$a" "$SKILLS_DIR/$a" \
         && say "local skill $a" || fail "local skill $a" ;;
+    env)
+      # persist an env var for Claude Code sessions via ~/.claude/settings.json ("env" key)
+      python3 -I -c '
+import json,os,sys
+p=os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"),"settings.json")
+try: d=json.load(open(p))
+except FileNotFoundError: d={}
+d.setdefault("env",{})[sys.argv[1]]=sys.argv[2]
+os.makedirs(os.path.dirname(p),exist_ok=True)
+json.dump(d,open(p,"w"),indent=2)' "$a" "$b" </dev/null && say "env $a=$b" || fail "env $a" ;;
+    manual)
+      # make an installed skill user-invoke-only (adds disable-model-invocation: true to its frontmatter)
+      f="$SKILLS_DIR/$a/SKILL.md"
+      [ -f "$f" ] || { fail "manual: $a not installed"; continue; }
+      python3 -I -c '
+import sys
+p=sys.argv[1]; t=open(p).read()
+if t.startswith("---\n") and "disable-model-invocation:" not in t.split("\n---",1)[0]:
+    t=t.replace("---\n","---\ndisable-model-invocation: true\n",1)
+    open(p,"w").write(t)' "$f" </dev/null && say "manual-only skill $a" || fail "manual $a" ;;
     npm)
       command -v npm >/dev/null || { fail "npm missing for $a"; continue; }
       npm install -g "$a" >/dev/null 2>&1 && say "npm $a" || fail "npm $a" ;;
