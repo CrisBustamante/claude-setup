@@ -28,6 +28,11 @@ block a session from starting. Re-run it any time to pick up manifest changes.
 | vercel-labs/agent-skills | copied, pinned | React / web design / writing guideline skills (Vercel deploy skills left out). |
 | Graphify-Labs/graphify | `uv tool install graphifyy` + `graphify install` | `/graphify` codebase knowledge graph. |
 
+## My own skills (`skills/`)
+| Skill | Based on | What it does |
+|---|---|---|
+| `storyscope-narrative` | Russell et al., *StoryScope*, COLM 2026 (arXiv 2604.03136) | Reviews or plans fiction at the narrative-structure level against the 30 core human-vs-AI features. Not an AI detector. |
+
 ## Not installed (on purpose)
 claude-mem (pointless in disposable containers; local only), tdd-guard (per project), ecc (overlaps superpowers, ~1000 skills), github-mcp-server
 (already available), the two awesome-lists (indexes only), hermes-agent / paperclip (standalone

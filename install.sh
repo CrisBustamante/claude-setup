@@ -41,6 +41,11 @@ while read -r kind a b rest; do
     skills)
       # shellcheck disable=SC2086
       install_skills "$a" "$b" $rest ;;
+    local)
+      # skills kept in this repo: skills/<name>/ -> ~/.claude/skills/<name>/
+      [ -f "$HERE/skills/$a/SKILL.md" ] || { fail "local skill $a not found"; continue; }
+      mkdir -p "$SKILLS_DIR" && rm -rf "$SKILLS_DIR/$a" && cp -a "$HERE/skills/$a" "$SKILLS_DIR/$a" \
+        && say "local skill $a" || fail "local skill $a" ;;
     npm)
       command -v npm >/dev/null || { fail "npm missing for $a"; continue; }
       npm install -g "$a" >/dev/null 2>&1 && say "npm $a" || fail "npm $a" ;;
