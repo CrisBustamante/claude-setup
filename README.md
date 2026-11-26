@@ -34,7 +34,7 @@ block a session from starting. Re-run it any time to pick up manifest changes.
 | jeffallan/claude-skills | 1 copied, pinned | kotlin-specialist only (not its ticket-guard hooks). |
 | yamadashy/repomix | plugin + npm CLI | Repo packing. |
 | hardikpandya/stop-slop | copied, pinned | Prose cleanup. |
-| vercel-labs/agent-skills | copied, pinned | React / web design / writing guideline skills (Vercel deploy skills left out). |
+| vercel-labs/agent-skills | copied, pinned | React / web design / writing guideline skills (Vercel deploy skills and react-native-skills left out: not this stack). |
 | Graphify-Labs/graphify | `uv tool install graphifyy` + `graphify install` | `/graphify` codebase knowledge graph. |
 
 ## My own skills (`skills/`)
